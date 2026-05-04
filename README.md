@@ -1,160 +1,177 @@
-# Spam Email Detection Using NLP
+---
+title: Vehicle Fault Prediction
+sdk: docker
+app_port: 7860
+app_file: app.py
+pinned: false
+---
 
-This project trains a spam detection model with TF-IDF features and compares three machine learning classifiers:
+# Vehicle Fault Prediction Using Sensor Data
 
-- Naive Bayes
-- Logistic Regression
-- Support Vector Machine
+This project predicts vehicle health conditions from sensor readings using a supervised machine learning classifier. It includes synthetic dataset generation, model training, evaluation, a reusable prediction wrapper, a command-line demo, and an interactive Streamlit dashboard ready for Hugging Face Spaces deployment.
 
-The final trained model is saved as a lightweight Python module that can be imported into another email filtering system.
+## Problem Statement
 
-## Model Results
+Modern software-defined vehicles generate continuous sensor data from the engine, battery, drivetrain, and supporting systems. This project uses those readings to classify whether a vehicle is operating normally or showing signs of a fault.
 
-Using the Kaggle SMS Spam Collection dataset, the training pipeline produced these results:
+## Fault Classes
 
-| Model | Cross-validation accuracy |
+- Normal
+- Engine overheating
+- Battery issue
+- Oil pressure issue
+- Sensor anomaly
+
+## Sensor Features
+
+| Feature | Meaning |
 | --- | --- |
-| SVM | 0.984 (+/- 0.003) |
-| Logistic Regression | 0.980 (+/- 0.002) |
-| Naive Bayes | 0.956 (+/- 0.004) |
+| `engine_temperature_c` | Engine temperature in Celsius |
+| `rpm` | Engine revolutions per minute |
+| `vehicle_speed_kmph` | Vehicle speed in kilometers per hour |
+| `battery_voltage_v` | Battery or charging system voltage |
+| `oil_pressure_psi` | Engine oil pressure |
+| `vibration_mm_s` | Vibration severity |
+| `fuel_rate_lph` | Fuel consumption rate |
+| `intake_air_temp_c` | Intake air temperature |
+| `coolant_level_pct` | Coolant level percentage |
 
-Best model: SVM
-
-Holdout accuracy: 0.985
-
-Classification report:
-
-```text
-              precision    recall  f1-score   support
-
-         ham       0.99      0.99      0.99       966
-        spam       0.94      0.95      0.94       149
-
-    accuracy                           0.98      1115
-   macro avg       0.97      0.97      0.97      1115
-weighted avg       0.98      0.98      0.98      1115
-```
-
-Confusion matrix:
-
-```text
-[[957   9]
- [  8 141]]
-```
-
-## What You Need
+## Software Requirements
 
 - Python 3.10 or newer
-- A CSV dataset with around 5,500 emails or messages
-- Two dataset columns:
-  - `label`: values like `spam` and `ham`
-  - `message`: the email or SMS text
+- Streamlit
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Joblib
+- Pytest
 
-A small sample file is included in the `data` folder only for testing the code. For the real project, use a full dataset such as the SMS Spam Collection dataset.
-
-Save your real dataset with this exact file name:
-
-```text
-spam.csv
-```
-
-Place that file inside the `data` folder.
-
-## Step-by-Step Guide
-
-### 1. Create and activate a virtual environment
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-### 2. Install dependencies
+Install them with:
 
 ```powershell
 pip install -r requirements.txt
-```
-
-### 3. Add your dataset
-
-Place your real dataset inside the `data` folder.
-
-The file name should be:
-
-```text
-spam.csv
-```
-
-Do not include `/` or `\` in the file name. Those characters are only used in commands to show the folder path.
-
-Your CSV should look like this:
-
-```csv
-label,message
-ham,Are we meeting today?
-spam,Congratulations, you won a free prize!
-```
-
-If your columns have different names, pass them while training:
-
-```powershell
-python train.py --data data/spam.csv --label-column category --text-column text
-```
-
-For the classic Kaggle SMS Spam Collection file, Excel may show each full row in one column, like `ham message text`. That file is usually tab-separated and has no header. Use:
-
-```powershell
-python train.py --data data/spam.csv --sep tab --no-header
-```
-
-### 4. Train and compare models
-
-```powershell
-python train.py
-```
-
-The script will:
-
-- tokenize and vectorize text using TF-IDF
-- train Naive Bayes, Logistic Regression, and SVM
-- compare models using cross-validation
-- print accuracy, classification report, and confusion matrix
-- save the best model to `models/spam_detector.joblib`
-
-### 5. Test a prediction
-
-```powershell
-python predict.py "Congratulations you won a free cash prize claim now"
-```
-
-### 6. Use it inside another Python project
-
-```python
-from src.spam_detector import SpamDetector
-
-detector = SpamDetector("models/spam_detector.joblib")
-result = detector.predict("Limited time offer claim your reward now")
-
-print(result.label)
-print(result.spam_probability)
 ```
 
 ## Project Structure
 
 ```text
 .
-├── data/
-│   └── spam_sample.csv
-├── models/
-├── src/
-│   ├── __init__.py
-│   └── spam_detector.py
-├── predict.py
-├── train.py
-├── requirements.txt
-└── README.md
+|-- app.py
+|-- predict_vehicle_fault.py
+|-- train_vehicle_fault_model.py
+|-- requirements.txt
+|-- README.md
+|-- data/
+|   |-- vehicle_sensor_data.csv
+|-- models/
+|   |-- vehicle_fault_model.joblib
+|   |-- metrics.json
+|-- src/
+|   |-- __init__.py
+|   |-- vehicle_fault_predictor.py
+|-- tests/
+|   |-- test_vehicle_fault_predictor.py
 ```
 
-## Suggested Resume Description
+## How It Works
 
-Built a spam email detection system using NLP techniques including tokenization and TF-IDF feature extraction. Compared Naive Bayes, Logistic Regression, and SVM models using cross-validation, then deployed the best-performing classifier as a reusable Python module for email filtering integration.
+1. `train_vehicle_fault_model.py` generates a realistic synthetic vehicle sensor dataset.
+2. It trains and compares Logistic Regression, Random Forest, and Gradient Boosting classifiers.
+3. The best model is selected using cross-validation macro F1 score.
+4. The trained model, feature list, labels, and evaluation metrics are saved in `models/vehicle_fault_model.joblib`.
+5. `app.py` loads the trained model and provides a Streamlit interface for real-time fault prediction.
+
+## Train the Model
+
+```powershell
+python train_vehicle_fault_model.py
+```
+
+Optional:
+
+```powershell
+python train_vehicle_fault_model.py --rows 5000 --seed 7
+```
+
+The script creates:
+
+- `data/vehicle_sensor_data.csv`
+- `models/vehicle_fault_model.joblib`
+- `models/metrics.json`
+
+## Command-Line Prediction Demo
+
+Use a built-in sample:
+
+```powershell
+python predict_vehicle_fault.py --sample overheating
+```
+
+Or pass every sensor value:
+
+```powershell
+python predict_vehicle_fault.py `
+  --engine-temperature-c 118 `
+  --rpm 3400 `
+  --vehicle-speed-kmph 90 `
+  --battery-voltage-v 13.2 `
+  --oil-pressure-psi 39 `
+  --vibration-mm-s 3.0 `
+  --fuel-rate-lph 9.6 `
+  --intake-air-temp-c 54 `
+  --coolant-level-pct 30
+```
+
+## Run the Dashboard Locally
+
+```powershell
+streamlit run app.py
+```
+
+The dashboard lets users:
+
+- choose sample vehicle conditions
+- adjust sensor values with sliders
+- view the predicted fault class
+- inspect confidence and class probabilities
+- see the generated dataset preview
+
+## Hugging Face Spaces Deployment
+
+This repository is prepared for Hugging Face Spaces using a Docker Space that runs Streamlit. The important files are:
+
+- `README.md` with Spaces metadata at the top
+- `Dockerfile`
+- `app.py`
+- `requirements.txt`
+- `models/vehicle_fault_model.joblib`
+- `data/vehicle_sensor_data.csv`
+- `src/vehicle_fault_predictor.py`
+
+Deployment with the Hugging Face CLI:
+
+```powershell
+hf auth login
+hf repos create your-username/vehicle-fault-prediction --type space --space-sdk docker
+hf upload your-username/vehicle-fault-prediction . --type space
+```
+
+After upload, the app will be available at:
+
+```text
+https://huggingface.co/spaces/your-username/vehicle-fault-prediction
+```
+
+## Model Output
+
+The app returns:
+
+- predicted fault class
+- confidence score
+- probability for each class
+- recommended next action
+
+## Resume Line
+
+Built and deployed a vehicle fault prediction system using machine learning to classify sensor-based vehicle health conditions, with an interactive Streamlit dashboard for real-time inference.

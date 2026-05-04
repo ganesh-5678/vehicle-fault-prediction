@@ -1,0 +1,123 @@
+{
+  "best_model": "Random Forest",
+  "rows": 2500,
+  "holdout_accuracy": 1.0,
+  "holdout_f1_macro": 1.0,
+  "cross_validation": [
+    {
+      "model": "Random Forest",
+      "mean_f1_macro": 0.9970029500573663,
+      "std_f1_macro": 0.000993904565137882
+    },
+    {
+      "model": "Gradient Boosting",
+      "mean_f1_macro": 0.9965060173068103,
+      "std_f1_macro": 0.001995471351437371
+    },
+    {
+      "model": "Logistic Regression",
+      "mean_f1_macro": 0.9250341571825247,
+      "std_f1_macro": 0.010964951524881437
+    }
+  ],
+  "classification_report": {
+    "Battery issue": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 100.0
+    },
+    "Engine overheating": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 100.0
+    },
+    "Normal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 100.0
+    },
+    "Oil pressure issue": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 100.0
+    },
+    "Sensor anomaly": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 100.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 500.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 500.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      100,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      100,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      100,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ]
+  ],
+  "labels": [
+    "Normal",
+    "Engine overheating",
+    "Battery issue",
+    "Oil pressure issue",
+    "Sensor anomaly"
+  ],
+  "feature_columns": [
+    "engine_temperature_c",
+    "rpm",
+    "vehicle_speed_kmph",
+    "battery_voltage_v",
+    "oil_pressure_psi",
+    "vibration_mm_s",
+    "fuel_rate_lph",
+    "intake_air_temp_c",
+    "coolant_level_pct"
+  ]
+}
